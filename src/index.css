@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 0 0% 100%;
+  --surface: 0 0% 100%;
+  --panel: 215 28% 97%;
+  --text: 222 47% 11%;
+  --muted: 215 16% 47%;
+  --border: 214 32% 91%;
+
+  --brand-purple: 270 100% 60%;
+  --brand-blue: 195 100% 58%;
+  --accent: var(--brand-purple);
+  --accent2: var(--brand-blue);
+
+  --success: 142 72% 45%;
+  --warning: 38 92% 50%;
+  --danger: 0 84% 60%;
+}
+
+.dark {
+  --bg: 240 10% 6%;
+  --surface: 240 12% 10%;
+  --panel: 240 12% 12%;
+  --text: 210 20% 96%;
+  --muted: 215 16% 70%;
+  --border: 240 10% 20%;
+
+  --brand-purple: 270 100% 72%;
+  --brand-blue: 195 100% 70%;
+  --accent: var(--brand-purple);
+  --accent2: var(--brand-blue);
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-bg text-text antialiased;
+    margin: 0;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(1200px circle at 12% 8%, hsl(var(--accent2) / 0.18), transparent 55%),
+      radial-gradient(900px circle at 86% 18%, hsl(var(--accent) / 0.18), transparent 52%),
+      radial-gradient(900px circle at 45% 110%, rgba(0, 0, 0, 0.35), transparent 60%);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.3);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-surface/40 backdrop-blur-xl border border-white/10 shadow-glass;
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--accent2)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
